@@ -1,0 +1,40 @@
+<svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldStarGrad" x1="116" y1="140" x2="383" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="goldFacetDark" x1="250" y1="150" x2="383" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B45309" />
+      <stop offset="100%" stop-color="#78350F" />
+    </linearGradient>
+    <linearGradient id="tickFreeGrad" x1="210" y1="40" x2="290" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <filter id="glowGold" x="80" y="120" width="340" height="310" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#F59E0B" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Faceted Gold Star -->
+  <g filter="url(#glowGold)">
+    <polygon points="250,150 288.2,237.4 383.1,246.7 311.8,310.1 332.3,403.3 250,355 167.7,403.3 188.2,310.1 116.9,246.7 211.8,237.4" fill="url(#goldStarGrad)" />
+    <!-- Facets -->
+    <polygon points="250,150 250,290 288.2,237.4" fill="url(#goldFacetDark)" opacity="0.4" />
+    <polygon points="383.1,246.7 250,290 311.8,310.1" fill="url(#goldFacetDark)" opacity="0.45" />
+    <polygon points="332.3,403.3 250,290 250,355" fill="url(#goldFacetDark)" opacity="0.5" />
+    <polygon points="167.7,403.3 250,290 188.2,310.1" fill="#FFFFFF" opacity="0.3" />
+    <polygon points="116.9,246.7 250,290 211.8,237.4" fill="#FFFFFF" opacity="0.35" />
+    <polygon points="250,150 250,290 211.8,237.4" fill="#FFFFFF" opacity="0.4" />
+  </g>
+
+  <!-- Floating Clean Emerald Tick Directly Above Star -->
+  <g>
+    <!-- Halo ring around tick -->
+    <circle cx="250" cy="85" r="32" fill="#10B981" opacity="0.15" />
+    <!-- Freeform Bold Tick -->
+    <path d="M228 85 L244 101 L275 66" stroke="url(#tickFreeGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

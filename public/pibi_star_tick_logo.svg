@@ -1,0 +1,78 @@
+<svg viewBox="0 0 780 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800;900&amp;display=swap');
+      .brand-title {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-weight: 900;
+        letter-spacing: -0.8px;
+      }
+      .brand-subtitle {
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+      }
+    </style>
+    <!-- Sapphire to Cyan Star Gradient -->
+    <linearGradient id="logoStarGrad" x1="40" y1="50" x2="140" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F6FB2" />
+      <stop offset="50%" stop-color="#2582D0" />
+      <stop offset="100%" stop-color="#2EC4B6" />
+    </linearGradient>
+    <linearGradient id="logoFacetDark" x1="90" y1="50" x2="140" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#144E80" />
+      <stop offset="100%" stop-color="#1B8379" />
+    </linearGradient>
+    <!-- Emerald Green Verified Tick Gradient -->
+    <linearGradient id="logoTickGrad" x1="70" y1="15" x2="110" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22C55E" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
+
+  <!-- ==================== 1. LOGO ICON (Left) ==================== -->
+  <g transform="translate(10, 0)">
+    <!-- The Star (Scaled & Centered around x=85, y=105) -->
+    <g>
+      <!-- Star polygon (center: 85, 105; outer R: 48, inner r: 22) -->
+      <polygon points="85,57 98.1,86.9 130.7,90.1 106.2,111.9 113.2,143.9 85,127.3 56.8,143.9 63.8,111.9 39.3,90.1 71.9,86.9" fill="url(#logoStarGrad)" />
+      <!-- Facets -->
+      <polygon points="85,57 85,105 98.1,86.9" fill="url(#logoFacetDark)" opacity="0.4" />
+      <polygon points="130.7,90.1 85,105 106.2,111.9" fill="url(#logoFacetDark)" opacity="0.45" />
+      <polygon points="113.2,143.9 85,105 85,127.3" fill="url(#logoFacetDark)" opacity="0.5" />
+      <polygon points="56.8,143.9 85,105 63.8,111.9" fill="#FFFFFF" opacity="0.2" />
+      <polygon points="39.3,90.1 85,105 71.9,86.9" fill="#FFFFFF" opacity="0.25" />
+      <polygon points="85,57 85,105 71.9,86.9" fill="#FFFFFF" opacity="0.3" />
+    </g>
+
+    <!-- The Verified Tick: Directly Above the Star -->
+    <g>
+      <!-- Green Badge (center: 85, 34; radius: 15) -->
+      <circle cx="85" cy="34" r="15" fill="url(#logoTickGrad)" />
+      <circle cx="85" cy="34" r="15" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.35" />
+      <!-- White Checkmark -->
+      <path d="M79 34 L83 38 L91 29" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  <!-- ==================== 2. BRAND TYPOGRAPHY (Right) ==================== -->
+  <g transform="translate(165, 0)">
+    <!-- Primary Name: PiBi Visibility -->
+    <text x="0" y="94" class="brand-title" font-size="52" fill="#0F172A">
+      PiBi<tspan fill="#1F6FB2">Visibility</tspan>
+    </text>
+
+    <!-- Verified Pill Badge -->
+    <g transform="translate(425, 62)">
+      <rect width="84" height="26" rx="13" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1" />
+      <text x="42" y="17.5" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="800" fill="#065F46" text-anchor="middle" letter-spacing="0.5">
+        VERIFIED
+      </text>
+    </g>
+
+    <!-- Tagline: Verified B2B Directory & Rating Index -->
+    <text x="2" y="128" class="brand-subtitle" font-size="17" fill="#64748B">
+      Verified B2B Directory &amp; Ratings Index
+    </text>
+  </g>
+</svg>

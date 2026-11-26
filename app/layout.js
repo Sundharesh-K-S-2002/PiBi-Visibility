@@ -14,6 +14,11 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "Pi Bi Visibility",
   description: "Discover, track buyer views, and compare top companies on Pi Bi Visibility. Powered by verified client reviews and real profile view tracking.",
+  icons: {
+    icon: "/pibi_icon.png",
+    shortcut: "/pibi_icon.png",
+    apple: "/pibi_icon.png",
+  },
 };
 
 export default function RootLayout({ children }) {

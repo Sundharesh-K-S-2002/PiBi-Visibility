@@ -1,0 +1,47 @@
+<svg viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Sapphire to Cyan Primary Star Gradient -->
+    <linearGradient id="starGrad" x1="116" y1="150" x2="383" y2="403" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F6FB2" />
+      <stop offset="50%" stop-color="#2582D0" />
+      <stop offset="100%" stop-color="#2EC4B6" />
+    </linearGradient>
+    <linearGradient id="facetDark" x1="250" y1="150" x2="383" y2="403" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#144E80" />
+      <stop offset="100%" stop-color="#1B8379" />
+    </linearGradient>
+    <!-- Emerald Green Verified Tick Gradient -->
+    <linearGradient id="tickGrad" x1="190" y1="50" x2="310" y2="135" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22C55E" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <!-- Soft Ambient Glow -->
+    <filter id="glowStar" x="80" y="120" width="340" height="310" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#1F6FB2" flood-opacity="0.35" />
+    </filter>
+    <filter id="glowGreen" x="170" y="30" width="160" height="130" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#10B981" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- 1. The Star (Faceted Excellence Star) -->
+  <g filter="url(#glowStar)">
+    <polygon points="250,150 288.2,237.4 383.1,246.7 311.8,310.1 332.3,403.3 250,355 167.7,403.3 188.2,310.1 116.9,246.7 211.8,237.4" fill="url(#starGrad)" />
+    <!-- 3D Geometric Facets -->
+    <polygon points="250,150 250,290 288.2,237.4" fill="url(#facetDark)" opacity="0.4" />
+    <polygon points="383.1,246.7 250,290 311.8,310.1" fill="url(#facetDark)" opacity="0.45" />
+    <polygon points="332.3,403.3 250,290 250,355" fill="url(#facetDark)" opacity="0.5" />
+    <polygon points="167.7,403.3 250,290 188.2,310.1" fill="#FFFFFF" opacity="0.18" />
+    <polygon points="116.9,246.7 250,290 211.8,237.4" fill="#FFFFFF" opacity="0.22" />
+    <polygon points="250,150 250,290 211.8,237.4" fill="#FFFFFF" opacity="0.28" />
+  </g>
+
+  <!-- 2. The Tick: Positioned Elegantly Above the Star -->
+  <g filter="url(#glowGreen)">
+    <!-- Circular verified badge container -->
+    <circle cx="250" cy="85" r="38" fill="url(#tickGrad)" />
+    <circle cx="250" cy="85" r="38" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.3" />
+    <!-- Crisp White Checkmark -->
+    <path d="M236 86 L246 96 L265 74" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
