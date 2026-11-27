@@ -360,6 +360,7 @@ export default function Home() {
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
   const [activeStoryStep, setActiveStoryStep] = useState(0);
+  const [storyHoverPaused, setStoryHoverPaused] = useState(false);
   const storyGridRef = useRef(null);
   const [storyCardsInView, setStoryCardsInView] = useState(false);
   const heroRef = useRef(null);
@@ -574,6 +575,14 @@ export default function Home() {
     return () => {
       if (el) observer.unobserve(el);
     };
+  }, []);
+
+  // Continuous loop-based auto-flight across all 4 wave milestones (01 -> 02 -> 03 -> 04 -> 01)
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveStoryStep((prev) => (prev + 1) % 4);
+    }, 2200);
+    return () => clearInterval(timer);
   }, []);
 
   // Set dynamic year safely on client mount (avoids Next.js prerender evaluation error)
@@ -797,8 +806,11 @@ export default function Home() {
                   </span>
                 </h1>
 
-                <p className="text-slate-600 text-sm sm:text-base max-w-lg leading-relaxed">
-                  Companies list their services to earn visibility. Buyers and founders track real profile views and verified reviews to identify and hire the best-performing market leaders.
+                <p className="text-black font-bold text-sm sm:text-base max-w-lg leading-relaxed">
+                  Companies <span className="text-[#1f6fb2]">list their services</span> to earn visibility. Buyers and founders track{" "}
+                  <span className="text-[#1f6fb2]">real profile views</span> and{" "}
+                  <span className="text-[#1f6fb2]">verified reviews</span> to identify and hire the best-performing{" "}
+                  <span className="text-[#1f6fb2]">market leaders</span>.
                 </p>
 
                 <div className="pt-1 flex flex-wrap items-center justify-start gap-3">
@@ -1634,594 +1646,418 @@ export default function Home() {
       {/* =========================================================================
          5. ANIMATED STORYTELLING: TOTALLY CONNECTED CARDS WITH ANIMATED ARROWS
       ========================================================================= */}
-      <section id="why" className="bg-white text-slate-900 border-t border-slate-200/90 py-10 sm:py-14 relative overflow-hidden">
+      <section id="why" className="bg-white text-slate-900 border-t border-slate-200/90 pt-10 sm:pt-14 pb-0 relative overflow-hidden">
 
-        {/* Soft Ambient Glow */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-r from-blue-100/50 via-teal-100/40 to-transparent blur-3xl pointer-events-none rounded-full" />
+        <div className="w-full relative z-10">
 
-        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 relative z-10">
-
-          {/* Header */}
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-blue-50 text-[#1f6fb2] border border-blue-200/80 mb-3 shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#1f6fb2]" />
-              <span>Interactive Growth Journey</span>
+          {/* Balanced Header: Left Headline + Right Animated Live Growth Overview */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 mb-4 sm:mb-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="max-w-lg space-y-2.5">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-[1.18]">
+                How a Beginner Company Becomes a{" "}
+                <span
+                  className="bg-clip-text text-transparent"
+                  style={{ backgroundImage: "linear-gradient(135deg, #1f6fb2, #2ec4b6)" }}
+                >
+                  Market Leader
+                </span>
+              </h2>
+              <p className="text-sm sm:text-base font-bold text-black leading-relaxed">
+                Start by <span className="text-[#1f6fb2]">listing your company</span> to get discovered across verified categories, attract{" "}
+                <span className="text-[#1f6fb2]">high-intent buyer views</span> and direct project inquiries, earn your official{" "}
+                <span className="text-[#1f6fb2]">{currentYear} Recognition Badge</span>, and build global authority that wins enterprise contracts faster.
+              </p>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight leading-[1.2]">
-              How a Beginner Company Becomes a{" "}
-              <span
-                className="bg-clip-text text-transparent"
-                style={{ backgroundImage: "linear-gradient(135deg, #1f6fb2, #2ec4b6)" }}
-              >
-                Market Leader
-              </span>
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              Experience the full lifecycle: register your company, get discovered by enterprise buyers, earn the official recognition badge, and broadcast verified authority.
-            </p>
+            {/* Right Side: Animated Live Platform Summary & Interactive Step Sync */}
+            <div className="max-w-xl w-full lg:w-auto flex flex-col items-start lg:items-end gap-3">
+              {/* Animated Live 4-Stage Mini-Tracker */}
+              <div className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 bg-slate-50/90 border border-slate-200/90 rounded-full px-3 py-1.5 shadow-2xs">
+                <span className="w-2 h-2 rounded-full bg-[#2ec4b6] animate-pulse ml-1" />
+                {["List", "Buyer Views", "2026 Badge", "Win Deals"].map((label, idx) => (
+                  <div key={label} className="inline-flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setActiveStoryStep(idx)}
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold transition-all duration-300 cursor-pointer ${
+                        activeStoryStep === idx
+                          ? "bg-gradient-to-r from-[#1f6fb2] to-[#2ec4b6] text-white shadow-xs scale-105"
+                          : activeStoryStep > idx
+                          ? "text-[#1f6fb2] bg-blue-50"
+                          : "text-slate-500 hover:text-slate-800"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                    {idx < 3 && (
+                      <ArrowRight className="w-3 h-3 text-slate-300 shrink-0" />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Concise Human-Readable Summary + Quick CTA */}
+              <div className="flex flex-wrap items-center lg:justify-end gap-3">
+                <p className="text-xs sm:text-sm text-slate-600 font-medium lg:text-right max-w-md">
+                  Register your company, attract verified buyer views, unlock the{" "}
+                  <strong className="text-slate-900">{currentYear} Recognition Badge</strong>, and win enterprise deals.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setQuoteModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 bg-[#1f6fb2] hover:bg-[#15538a] text-white text-xs font-bold px-4 py-2 rounded-full shadow-sm transition-all cursor-pointer shrink-0 active:scale-95"
+                >
+                  <span>Start Journey</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
           </div>
 
-          {/* Connected Flow Cards Grid with Animated Arrows */}
-          <div className="relative">
+          {/* Option 3: Exact Seamless Layered Momentum Waves + Editorial Watermarks + Flying Airplane */}
+          <div
+            ref={storyGridRef}
+            onMouseEnter={() => setStoryHoverPaused(true)}
+            onMouseLeave={() => setStoryHoverPaused(false)}
+            className="relative w-full"
+          >
+            {(() => {
+              const flightNodes = [
+                {
+                  id: 0,
+                  xPct: 16,
+                  yPx: 332,
+                  bldgSrc: "/bldg_1.png",
+                  bldgSizeClass: "w-[215px] h-[250px] object-fill",
+                  title: "Register & List",
+                  subtitle: "",
+                  tagClass: "text-[#1f6fb2]",
+                  detailTitle: "Beginner Company Registers & Gets Listed",
+                  detailMetric: "Acme Systems • 100% Active Indexing",
+                  points: [
+                    "Instant Category Indexing",
+                    "Showcase Verified Portfolio",
+                    "Day 1 Profile Discovery",
+                  ],
+                },
+                {
+                  id: 1,
+                  xPct: 38,
+                  yPx: 288,
+                  bldgSrc: "/bldg_2.png",
+                  bldgSizeClass: "w-[215px] h-[285px] object-contain object-bottom",
+                  title: "Buyer Discovery",
+                  subtitle: "18.4k+ Views",
+                  tagClass: "text-[#0d9488]",
+                  detailTitle: "Buyers View, Like & Approach You",
+                  detailMetric: "18,420+ Views • +42% Surge",
+                  points: [
+                    "Real-Time Buyer View Tracking",
+                    "Shortlists & Direct Messages",
+                    "High-Intent Inbound Deals",
+                  ],
+                },
+                {
+                  id: 2,
+                  xPct: 60,
+                  yPx: 238,
+                  bldgSrc: "/bldg_3.png",
+                  bldgSizeClass: "w-[235px] h-[355px] object-fill",
+                  title: "Recognition Award",
+                  subtitle: `${currentYear} Badge`,
+                  tagClass: "text-[#0d9488]",
+                  detailTitle: "Surging Views Unlock Official Badge",
+                  detailMetric: `${currentYear} Official Recognition`,
+                  points: [
+                    "Top 5% Category Discovery",
+                    "100% Verified Reviews",
+                    "Dynamic Vector Trust Badge",
+                  ],
+                },
+                {
+                  id: 3,
+                  xPct: 82,
+                  yPx: 180,
+                  bldgSrc: "/bldg_4.png",
+                  bldgSizeClass: "w-[205px] h-[415px] object-contain object-bottom",
+                  title: "Global Authority",
+                  subtitle: "Social Media",
+                  tagClass: "text-[#0d9488]",
+                  detailTitle: "Share on Social Media as Most Trusted",
+                  detailMetric: "LinkedIn • X • FB • IG",
+                  points: [
+                    "Share on LinkedIn, X, FB & IG",
+                    "Embed Live Badge on Website",
+                    "3x Higher Contract Wins",
+                  ],
+                },
+              ];
 
-            {/* Desktop Horizontal Connecting Flow Line behind the cards */}
-            <div className="hidden lg:block absolute top-[44%] left-[6%] right-[6%] h-[2px] bg-gradient-to-r from-[#1f6fb2]/25 via-[#2ec4b6]/70 to-[#1f6fb2]/25 z-0 pointer-events-none animate-beam-shimmer" />
+              const current = flightNodes[activeStoryStep] || flightNodes[0];
 
-            <div ref={storyGridRef} className="grid grid-cols-1 lg:grid-cols-4 gap-6 xl:gap-8 relative z-10">
-
-              {/* ==================== CARD 1: REGISTER & LIST ==================== */}
-              <div className="relative flex flex-col">
-                <div
-                  onClick={() => setActiveStoryStep(0)}
-                  className={`bg-white rounded-2xl sm:rounded-3xl border transition-all duration-300 p-5 sm:p-6 shadow-lg hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between flex-1 relative overflow-hidden group cursor-pointer ${activeStoryStep === 0
-                    ? "border-[#1f6fb2] ring-4 ring-[#1f6fb2]/15 shadow-[#1f6fb2]/15"
-                    : "border-slate-200/90 hover:border-[#2ec4b6]/60"
-                    }`}
-                >
-                  {/* Top Gradient Shimmer on Hover & Active */}
-                  <div
-                    className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#1f6fb2] to-[#2ec4b6] transition-opacity duration-300 ${activeStoryStep === 0 ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                      }`}
-                  />
-
-                  <div className="space-y-4">
-                    {/* Top Row: Step Badge & Category Tag */}
-                    <div className="flex items-center justify-between">
-                      {/* <span className="bg-gradient-to-r from-[#1f6fb2] to-[#2ec4b6] text-white text-xs font-black px-2.5 py-1 rounded-lg shadow-xs">
-                        Step 01
-                      </span> */}
-                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1f6fb2] border border-blue-200/80">
-                        Register & List
-                      </span>
-                    </div>
-
-                    {/* Title & Narrative */}
-                    <div>
-                      <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-snug group-hover:text-[#1f6fb2] transition-colors">
-                        Beginner Company Registers & Gets Listed
-                      </h3>
-                      {/* <p className="text-xs text-slate-600 leading-relaxed mt-1.5">
-                        A beginner company joins Pi Bi Visibility, creates their verified profile, and gets indexed instantly across high-traffic marketplace directories.
-                      </p> */}
-                    </div>
-
-                    {/* Visual Simulation Preview Inside Card */}
-                    <div className="bg-slate-50/90 rounded-xl border border-slate-200/90 p-3.5 space-y-2.5 text-left shadow-2xs">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-lg bg-[#1f6fb2] text-white font-black text-xs flex items-center justify-center">
-                            PI
-                          </div>
-                          <div>
-                            <div className="text-xs font-bold text-slate-900">Acme Systems</div>
-                            <div className="text-[9.5px] text-slate-500">Registered Agency</div>
-                          </div>
-                        </div>
-                        <span className="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                          <CheckCircle2 className="w-2.5 h-2.5 text-emerald-600" />
-                          <span>Live</span>
-                        </span>
-                      </div>
-
-                      <div className="bg-white p-2 rounded-lg border border-slate-200 space-y-1">
-                        <div className="flex justify-between text-[10px]">
-                          <span className="text-slate-500">Directory Indexing:</span>
-                          <span className="text-[#1f6fb2] font-bold">100% Active</span>
-                        </div>
-                        <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                          <div className="bg-gradient-to-r from-[#1f6fb2] to-[#2ec4b6] h-full w-full animate-pulse" />
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap gap-1 text-[9.5px]">
-                        <span className="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-700 font-medium">Custom Software</span>
-                        <span className="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-700 font-medium">Next.js</span>
-                      </div>
-                    </div>
-
-                    {/* Milestones with Checkmarks */}
-                    <div className="space-y-1.5 pt-1">
-                      <div className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Instant Category Indexing</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Showcase Verified Portfolio</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Day 1 Profile Discovery</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Bottom Highlight Pill */}
-                  <div className="pt-4 mt-4 border-t border-slate-100">
-                    <span className="text-[11px] font-bold text-[#1f6fb2] flex items-center gap-1">
-                      <Sparkles className="w-3 h-3 text-[#1f6fb2]" />
-                      <span>Listed on Marketplace</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Animated Arrow Connector 1 -> 2 (Desktop: points Right, Mobile: points Down) */}
-                <div
-                  className="hidden lg:flex absolute -right-4 xl:-right-5 top-[44%] -translate-y-1/2 z-20 items-center justify-center pointer-events-none transition-all duration-500 ease-out"
-                  style={{
-                    opacity: storyCardsInView ? 1 : 0,
-                    transform: storyCardsInView ? "scale(1)" : "scale(0.5)",
-                    transitionDelay: "180ms",
-                  }}
-                >
-                  <div className="w-8 h-8 xl:w-9 xl:h-9 rounded-full bg-white border-2 border-[#2ec4b6] shadow-lg shadow-[#1f6fb2]/20 flex items-center justify-center text-[#1f6fb2] animate-pulse-glow">
-                    <ArrowRight className="w-4 h-4 text-[#1f6fb2] animate-arrow-right" />
-                  </div>
-                </div>
-                <div
-                  className="flex lg:hidden justify-center my-3 relative z-10 transition-all duration-500 ease-out"
-                  style={{
-                    opacity: storyCardsInView ? 1 : 0,
-                    transform: storyCardsInView ? "scale(1)" : "scale(0.5)",
-                    transitionDelay: "180ms",
-                  }}
-                >
-                  <div className="w-8 h-8 rounded-full bg-white border-2 border-[#2ec4b6] shadow-md shadow-[#1f6fb2]/20 flex items-center justify-center text-[#1f6fb2] animate-pulse-glow">
-                    <ArrowDown className="w-4 h-4 text-[#1f6fb2] animate-arrow-down" />
-                  </div>
-                </div>
-              </div>
-
-
-              {/* ==================== CARD 2: BUYERS VIEW & APPROACH (Slides in from bottom) ==================== */}
-              <div
-                className="relative flex flex-col transition-all duration-700 ease-out"
-                style={{
-                  opacity: storyCardsInView ? 1 : 0,
-                  transform: storyCardsInView ? "translateY(0)" : "translateY(60px)",
-                  transitionDelay: "220ms",
-                }}
-              >
-                <div
-                  onClick={() => setActiveStoryStep(1)}
-                  className={`bg-white rounded-2xl sm:rounded-3xl border transition-all duration-300 p-5 sm:p-6 shadow-lg hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between flex-1 relative overflow-hidden group cursor-pointer ${activeStoryStep === 1
-                    ? "border-[#2ec4b6] ring-4 ring-[#2ec4b6]/15 shadow-[#2ec4b6]/15"
-                    : "border-slate-200/90 hover:border-[#2ec4b6]/60"
-                    }`}
-                >
-                  {/* Top Gradient Shimmer on Hover & Active */}
-                  <div
-                    className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#1f6fb2] to-[#2ec4b6] transition-opacity duration-300 ${activeStoryStep === 1 ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                      }`}
-                  />
-
-                  <div className="space-y-4">
-                    {/* Top Row: Step Badge & Category Tag */}
-                    <div className="flex items-center justify-between">
-                      {/* <span className="bg-gradient-to-r from-[#1f6fb2] to-[#2ec4b6] text-white text-xs font-black px-2.5 py-1 rounded-lg shadow-xs">
-                        Step 02
-                      </span> */}
-                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200/80">
-                        Buyer Discovery
-                      </span>
-                    </div>
-
-                    {/* Title & Narrative */}
-                    <div>
-                      <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-snug group-hover:text-[#2ec4b6] transition-colors">
-                        Buyers View, Like & Approach You
-                      </h3>
-                      {/* <p className="text-xs text-slate-600 leading-relaxed mt-1.5">
-                        Active enterprise buyers view your profile, evaluate verified capabilities, like your offerings, and initiate direct project inquiries.
-                      </p> */}
-                    </div>
-
-                    {/* Visual Simulation Preview Inside Card */}
-                    <div className="bg-blue-50/50 rounded-xl border border-blue-200/70 p-3.5 space-y-2.5 text-left shadow-2xs">
-                      {/* Metric Counter */}
-                      <div className="text-center pb-1 border-b border-blue-100">
-                        <div className="text-[10px] text-slate-500 font-semibold">Monthly Profile Views</div>
-                        <div className="text-xl font-black bg-clip-text text-transparent bg-gradient-to-r from-[#1f6fb2] to-[#2ec4b6]">
-                          18,420+ Views
-                        </div>
-                        <div className="text-[9.5px] text-emerald-600 font-bold flex items-center justify-center gap-1">
-                          <TrendingUp className="w-2.5 h-2.5" />
-                          <span>+42% buyer surge</span>
-                        </div>
-                      </div>
-
-                      {/* Direct Deal Message */}
-                      <div className="bg-white p-2 rounded-lg border border-blue-100 space-y-1">
-                        <div className="flex items-center justify-between text-[10px] font-bold text-slate-800">
-                          <span className="flex items-center gap-1 text-[#1f6fb2]">
-                            <MessageSquare className="w-3 h-3" />
-                            <span>Client Inquiry</span>
-                          </span>
-                          <span className="text-slate-400 font-normal">2m ago</span>
-                        </div>
-                        <p className="text-[10px] text-slate-600 leading-tight">
-                          &ldquo;Saw your profile on Pi Bi. We want to hire you for a $50k cloud project.&rdquo;
-                        </p>
-                        <div className="flex items-center gap-2 pt-0.5 text-[9.5px]">
-                          <span className="text-rose-600 font-bold flex items-center gap-0.5">
-                            <Heart className="w-2.5 h-2.5 fill-rose-500" /> 142 Likes
-                          </span>
-                          <span className="text-amber-600 font-bold flex items-center gap-0.5">
-                            <Star className="w-2.5 h-2.5 fill-amber-400" /> 4.9 Rating
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Milestones with Checkmarks */}
-                    <div className="space-y-1.5 pt-1">
-                      <div className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Real-Time Buyer View Tracking</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Shortlists & Direct Messages</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>High-Intent Inbound Deals</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Bottom Highlight Pill */}
-                  <div className="pt-4 mt-4 border-t border-slate-100">
-                    <span className="text-[11px] font-bold text-teal-700 flex items-center gap-1">
-                      <Eye className="w-3 h-3 text-[#2ec4b6]" />
-                      <span>18.4k+ Monthly Views & Deals</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Animated Arrow Connector 2 -> 3 (Desktop: points Right, Mobile: points Down) */}
-                <div
-                  className="hidden lg:flex absolute -right-4 xl:-right-5 top-[44%] -translate-y-1/2 z-20 items-center justify-center pointer-events-none transition-all duration-500 ease-out"
-                  style={{
-                    opacity: storyCardsInView ? 1 : 0,
-                    transform: storyCardsInView ? "scale(1)" : "scale(0.5)",
-                    transitionDelay: "400ms",
-                  }}
-                >
-                  <div className="w-8 h-8 xl:w-9 xl:h-9 rounded-full bg-white border-2 border-[#2ec4b6] shadow-lg shadow-[#1f6fb2]/20 flex items-center justify-center text-[#1f6fb2] animate-pulse-glow">
-                    <ArrowRight className="w-4 h-4 text-[#1f6fb2] animate-arrow-right" />
-                  </div>
-                </div>
-                <div
-                  className="flex lg:hidden justify-center my-3 relative z-10 transition-all duration-500 ease-out"
-                  style={{
-                    opacity: storyCardsInView ? 1 : 0,
-                    transform: storyCardsInView ? "scale(1)" : "scale(0.5)",
-                    transitionDelay: "400ms",
-                  }}
-                >
-                  <div className="w-8 h-8 rounded-full bg-white border-2 border-[#2ec4b6] shadow-md shadow-[#1f6fb2]/20 flex items-center justify-center text-[#1f6fb2] animate-pulse-glow">
-                    <ArrowDown className="w-4 h-4 text-[#1f6fb2] animate-arrow-down" />
-                  </div>
-                </div>
-              </div>
-
-
-              {/* ==================== CARD 3: EARN RECOGNITION BADGE (Slides in from bottom) ==================== */}
-              <div
-                className="relative flex flex-col transition-all duration-700 ease-out"
-                style={{
-                  opacity: storyCardsInView ? 1 : 0,
-                  transform: storyCardsInView ? "translateY(0)" : "translateY(60px)",
-                  transitionDelay: "440ms",
-                }}
-              >
-                <div
-                  onClick={() => setActiveStoryStep(2)}
-                  className={`bg-white rounded-2xl sm:rounded-3xl border transition-all duration-300 p-5 sm:p-6 shadow-lg hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between flex-1 relative overflow-hidden group cursor-pointer ${activeStoryStep === 2
-                    ? "border-amber-400 ring-4 ring-amber-400/15 shadow-amber-500/15"
-                    : "border-slate-200/90 hover:border-[#2ec4b6]/60"
-                    }`}
-                >
-                  {/* Top Gradient Shimmer on Hover & Active */}
-                  <div
-                    className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#1f6fb2] to-[#2ec4b6] transition-opacity duration-300 ${activeStoryStep === 2 ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                      }`}
-                  />
-
-                  <div className="space-y-4">
-                    {/* Top Row: Step Badge & Category Tag */}
-                    <div className="flex items-center justify-between">
-                      {/* <span className="bg-gradient-to-r from-[#1f6fb2] to-[#2ec4b6] text-white text-xs font-black px-2.5 py-1 rounded-lg shadow-xs">
-                        Step 03
-                      </span> */}
-                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/80">
-                        Recognition Award
-                      </span>
-                    </div>
-
-                    {/* Title & Narrative */}
-                    <div>
-                      <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-snug group-hover:text-amber-600 transition-colors">
-                        Surging Views Unlock Official Badge
-                      </h3>
-                      {/* <p className="text-xs text-slate-600 leading-relaxed mt-1.5">
-                        Crossing high profile view thresholds with phone-verified reviews unlocks the official {currentYear} Recognition Badge certifying you as an industry leader.
-                      </p> */}
-                    </div>
-
-                    {/* Visual Simulation Preview Inside Card */}
-                    <div className="bg-amber-50/40 rounded-xl border border-amber-200/70 p-3 space-y-1.5 text-center shadow-2xs relative">
-                      {/* Mini Hexagon Badge Vector */}
-                      <div className="flex justify-center py-1">
-                        <svg viewBox="0 0 160 176" className="w-24 h-auto drop-shadow-md" fill="none">
-                          <polygon points="80,8 148,46 148,130 80,168 12,130 12,46" fill="#ffffff" stroke="#2c4d6f" strokeWidth="5" strokeLinejoin="round" />
-                          <polygon points="80,14 142,50 142,126 80,162 18,126 18,50" fill="none" stroke="#7690a2" strokeWidth="1.5" strokeLinejoin="round" />
-
-                          {/* Stars */}
-                          <polygon points="80,24 82,28 86,28 83,31 84,35 80,33 76,35 77,31 74,28 78,28" fill="#f59e0b" />
-
-                          {/* Labels */}
-                          <text x="80" y="44" textAnchor="middle" fill="#334155" fontSize="6.5" fontWeight="800" letterSpacing="1.5">TOP</text>
-                          <text x="80" y="56" textAnchor="middle" fill="#176a9f" fontSize="8" fontWeight="900" letterSpacing="0.8">MOST VIEWED</text>
-
-                          {/* Ribbon */}
-                          <rect x="12" y="72" width="136" height="36" fill="#0c2033" />
-                          <line x1="12" y1="72" x2="148" y2="72" stroke="#2ec4b6" strokeWidth="1.5" />
-                          <line x1="12" y1="108" x2="148" y2="108" stroke="#2ec4b6" strokeWidth="1.5" />
-                          <text x="80" y="95" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="950">Pi Bi Visibility</text>
-                          <circle cx="130" cy="88" r="2" fill="#2ec4b6" />
-
-                          {/* Year */}
-                          <text x="80" y="130" textAnchor="middle" fill="#0f172a" fontSize="12" fontWeight="950" letterSpacing="1.5">{currentYear}</text>
-
-                          {/* Pill */}
-                          <rect x="46" y="137" width="68" height="11" rx="5.5" fill="#f0fdf4" stroke="#86efac" strokeWidth="0.8" />
-                          <text x="80" y="145" textAnchor="middle" fill="#15803d" fontSize="5.5" fontWeight="900" letterSpacing="0.8">VERIFIED DIRECTORY</text>
-                        </svg>
-                      </div>
-
-                      <div className="text-[10px] font-bold text-amber-700 flex items-center justify-center gap-1">
-                        <Award className="w-3 h-3 text-amber-500" />
-                        <span>Official Recognition Conferred</span>
-                      </div>
-                    </div>
-
-                    {/* Milestones with Checkmarks */}
-                    <div className="space-y-1.5 pt-1">
-                      <div className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Top 5% Category Discovery</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>100% Verified Reviews</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Dynamic Vector Trust Badge</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Bottom Highlight Pill */}
-                  <div className="pt-4 mt-4 border-t border-slate-100">
-                    <span className="text-[11px] font-bold text-amber-700 flex items-center gap-1">
-                      <Award className="w-3 h-3 text-amber-500" />
-                      <span>Official Leader Badge Awarded</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Animated Arrow Connector 3 -> 4 (Desktop: points Right, Mobile: points Down) */}
-                <div
-                  className="hidden lg:flex absolute -right-4 xl:-right-5 top-[44%] -translate-y-1/2 z-20 items-center justify-center pointer-events-none transition-all duration-500 ease-out"
-                  style={{
-                    opacity: storyCardsInView ? 1 : 0,
-                    transform: storyCardsInView ? "scale(1)" : "scale(0.5)",
-                    transitionDelay: "620ms",
-                  }}
-                >
-                  <div className="w-8 h-8 xl:w-9 xl:h-9 rounded-full bg-white border-2 border-[#2ec4b6] shadow-lg shadow-[#1f6fb2]/20 flex items-center justify-center text-[#1f6fb2] animate-pulse-glow">
-                    <ArrowRight className="w-4 h-4 text-[#1f6fb2] animate-arrow-right" />
-                  </div>
-                </div>
-                <div
-                  className="flex lg:hidden justify-center my-3 relative z-10 transition-all duration-500 ease-out"
-                  style={{
-                    opacity: storyCardsInView ? 1 : 0,
-                    transform: storyCardsInView ? "scale(1)" : "scale(0.5)",
-                    transitionDelay: "620ms",
-                  }}
-                >
-                  <div className="w-8 h-8 rounded-full bg-white border-2 border-[#2ec4b6] shadow-md shadow-[#1f6fb2]/20 flex items-center justify-center text-[#1f6fb2] animate-pulse-glow">
-                    <ArrowDown className="w-4 h-4 text-[#1f6fb2] animate-arrow-down" />
-                  </div>
-                </div>
-              </div>
-
-
-              {/* ==================== CARD 4: SHARE ON SOCIAL MEDIA (Slides in from bottom) ==================== */}
-              <div
-                className="relative flex flex-col transition-all duration-700 ease-out"
-                style={{
-                  opacity: storyCardsInView ? 1 : 0,
-                  transform: storyCardsInView ? "translateY(0)" : "translateY(60px)",
-                  transitionDelay: "660ms",
-                }}
-              >
-                <div
-                  onClick={() => setActiveStoryStep(3)}
-                  className={`bg-white rounded-2xl sm:rounded-3xl border transition-all duration-300 p-5 sm:p-6 shadow-lg hover:shadow-2xl hover:-translate-y-2 flex flex-col justify-between flex-1 relative overflow-hidden group cursor-pointer ${activeStoryStep === 3
-                    ? "border-emerald-500 ring-4 ring-emerald-500/15 shadow-emerald-500/15"
-                    : "border-slate-200/90 hover:border-[#2ec4b6]/60"
-                    }`}
-                >
-                  {/* Top Gradient Shimmer on Hover & Active */}
-                  <div
-                    className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#1f6fb2] to-[#2ec4b6] transition-opacity duration-300 ${activeStoryStep === 3 ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                      }`}
-                  />
-
-                  <div className="space-y-4">
-                    {/* Top Row: Step Badge & Category Tag */}
-                    <div className="flex items-center justify-between">
-                      {/* <span className="bg-gradient-to-r from-[#1f6fb2] to-[#2ec4b6] text-white text-xs font-black px-2.5 py-1 rounded-lg shadow-xs">
-                        Step 04
-                      </span> */}
-                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                        Global Authority
-                      </span>
-                    </div>
-
-                    {/* Title & Narrative */}
-                    <div>
-                      <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-snug group-hover:text-emerald-600 transition-colors">
-                        Share on Social Media as Most Trusted
-                      </h3>
-                      {/* <p className="text-xs text-slate-600 leading-relaxed mt-1.5">
-                        Share your verified badge on LinkedIn, Twitter, and website — proving yourself as the most trusted and popular leader to close enterprise deals.
-                      </p> */}
-                    </div>
-
-                    {/* Visual Simulation Preview Inside Card: Pure Social Media Logos Only */}
-                    <div className="bg-slate-50/90 rounded-xl border border-slate-200/90 p-3.5 space-y-2.5 text-left shadow-2xs">
-                      <div className="flex items-center justify-between pb-1.5 border-b border-slate-200 text-[10px] font-bold text-slate-700">
-                        <span className="flex items-center gap-1.5 text-[#1f6fb2]">
-                          <Share2 className="w-3.5 h-3.5 text-[#1f6fb2]" />
-                          <span>Share Verified Badge</span>
-                        </span>
-                        <span className="text-[9px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 font-bold">
-                          1-Click
-                        </span>
-                      </div>
-
-                      {/* Pure Social Media Logos Only - No Names */}
-                      <div className="grid grid-cols-3 gap-2 pt-0.5">
-                        {/* LinkedIn */}
+              return (
+                <>
+                  {/* DESKTOP: 4 Balanced Buildings + Translucent Wave + Cloud Callout */}
+                  <div className="hidden lg:block relative w-full h-[520px] select-none">
+                    {/* 4 Balanced Buildings Aligned Under Steps 01–04 with Clean Horizontal Spacing */}
+                    {flightNodes.map((node, idx) => {
+                      const isReached = activeStoryStep >= idx;
+                      const isAllLit = activeStoryStep === 3;
+                      return (
                         <div
-                          title="LinkedIn"
-                          className="h-12 rounded-xl bg-white border border-slate-200 shadow-2xs hover:border-[#0a66c2] hover:shadow-md hover:shadow-[#0a66c2]/20 hover:-translate-y-0.5 transition-all flex items-center justify-center cursor-pointer group/logo"
+                          key={`bldg-${node.id}`}
+                          style={{ left: `${node.xPct}%` }}
+                          className="absolute bottom-0 -translate-x-1/2 max-w-[17%] pointer-events-none z-0 flex items-end justify-center"
                         >
-                          <div className="w-8 h-8 rounded-lg bg-[#0a66c2]/10 flex items-center justify-center group-hover/logo:bg-[#0a66c2] transition-colors">
-                            <svg className="w-4.5 h-4.5 fill-[#0a66c2] group-hover/logo:fill-white transition-colors" viewBox="0 0 24 24">
-                              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                            </svg>
-                          </div>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={node.bldgSrc}
+                            alt={`Stage ${idx + 1} Building`}
+                            className={`${node.bldgSizeClass} max-w-full transition-all duration-700 ${
+                              isAllLit
+                                ? "grayscale-0 opacity-95 brightness-110 saturate-125 drop-shadow-[0_0_18px_rgba(46,196,182,0.35)]"
+                                : isReached
+                                ? "grayscale-0 opacity-90 saturate-115"
+                                : "grayscale opacity-30"
+                            }`}
+                          />
                         </div>
+                      );
+                    })}
 
-                        {/* X (Twitter) */}
-                        <div
-                          title="X (Twitter)"
-                          className="h-12 rounded-xl bg-white border border-slate-200 shadow-2xs hover:border-black hover:shadow-md hover:shadow-black/20 hover:-translate-y-0.5 transition-all flex items-center justify-center cursor-pointer group/logo"
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center group-hover/logo:bg-black transition-colors">
-                            <svg className="w-4 h-4 fill-black group-hover/logo:fill-white transition-colors" viewBox="0 0 24 24">
-                              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                            </svg>
-                          </div>
+                    <svg
+                      viewBox="0 0 1000 520"
+                      preserveAspectRatio="none"
+                      className="relative z-[1] w-full h-full block"
+                      aria-hidden="true"
+                    >
+                      <defs>
+                        <linearGradient id="waveBack" x1="0%" y1="100%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#1f6fb2" stopOpacity="0.14" />
+                          <stop offset="100%" stopColor="#2ec4b6" stopOpacity="0.22" />
+                        </linearGradient>
+                        <linearGradient id="waveMid" x1="0%" y1="100%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#175fa3" stopOpacity="0.24" />
+                          <stop offset="100%" stopColor="#2ec4b6" stopOpacity="0.32" />
+                        </linearGradient>
+                        <linearGradient id="waveFront" x1="0%" y1="100%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#1966ab" stopOpacity="0.38" />
+                          <stop offset="52%" stopColor="#1f8ab5" stopOpacity="0.42" />
+                          <stop offset="100%" stopColor="#2ec4b6" stopOpacity="0.48" />
+                        </linearGradient>
+                        <linearGradient id="waveCrestStroke" x1="0%" y1="100%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#15538a" />
+                          <stop offset="55%" stopColor="#1f6fb2" />
+                          <stop offset="100%" stopColor="#2ec4b6" />
+                        </linearGradient>
+                      </defs>
+
+                      {/* Crisscrossing Back Momentum Wave */}
+                      <path
+                        d="M 0,520 L 0,415 C 120,375 220,268 340,282 C 470,295 540,210 680,220 C 820,230 900,165 1000,175 L 1000,520 Z"
+                        fill="url(#waveBack)"
+                      />
+
+                      {/* Crisscrossing Mid Silk Wave */}
+                      <path
+                        d="M 0,520 L 0,425 C 90,352 190,366 290,328 C 400,285 490,235 610,256 C 740,280 840,192 1000,152 L 1000,520 Z"
+                        fill="url(#waveMid)"
+                      />
+
+                      {/* Main Ascending Crest Wave Passing Smoothly Through All 4 Dots */}
+                      <path
+                        d="M 0,428 C 55,378 105,346 160,332 C 235,314 305,305 380,288 C 460,270 525,256 600,238 C 685,214 750,198 820,180 C 890,162 945,146 1000,134 L 1000,520 L 0,520 Z"
+                        fill="url(#waveFront)"
+                      />
+
+                      {/* Single Smooth Curved Crest Line */}
+                      <path
+                        d="M 0,428 C 55,378 105,346 160,332 C 235,314 305,305 380,288 C 460,270 525,256 600,238 C 685,214 750,198 820,180 C 890,162 945,146 1000,134"
+                        fill="none"
+                        stroke="url(#waveCrestStroke)"
+                        strokeWidth="2.5"
+                      />
+                    </svg>
+
+                    {/* 4 Editorial Bold-Black Numbers + Topics + Glowing Crest Dots */}
+                    {flightNodes.map((node, idx) => {
+                      const isCurrent = activeStoryStep === idx;
+                      const isReached = activeStoryStep >= idx;
+                      const watermarkNum = String(idx + 1).padStart(2, "0");
+
+                      return (
+                        <div key={node.id}>
+                          {/* Clean Human-Readable Topic Directly Above Dot */}
+                          <button
+                            type="button"
+                            onMouseEnter={() => setActiveStoryStep(idx)}
+                            onClick={() => setActiveStoryStep(idx)}
+                            style={{
+                              left: `${node.xPct}%`,
+                              bottom: `${520 - node.yPx + 22}px`,
+                            }}
+                            className={`absolute -translate-x-1/2 w-[210px] text-center cursor-pointer transition-all duration-500 focus:outline-none z-10 ${
+                              isCurrent
+                                ? "opacity-100 -translate-y-1 scale-105"
+                                : isReached
+                                ? "opacity-90 hover:opacity-100"
+                                : "opacity-75 hover:opacity-100"
+                            }`}
+                          >
+                            {/* Bold Black Step Number (01 - 04) */}
+                            <div
+                              aria-hidden="true"
+                              className="text-3xl xl:text-4xl font-black leading-none select-none pointer-events-none mb-1 text-black"
+                            >
+                              {watermarkNum}
+                            </div>
+
+                            <div className="relative z-10 space-y-0.5">
+                              <h3
+                                className={`text-base xl:text-lg font-black tracking-tight leading-snug transition-colors ${
+                                  isCurrent ? "text-[#0f172a]" : "text-slate-800"
+                                }`}
+                              >
+                                {node.title}
+                              </h3>
+                              {node.subtitle && (
+                                <p className={`text-xs xl:text-sm font-bold ${node.tagClass}`}>
+                                  {node.subtitle}
+                                </p>
+                              )}
+                            </div>
+                          </button>
+
+                          {/* Glowing Circular Dot on the Wave Crest */}
+                          <button
+                            type="button"
+                            onMouseEnter={() => setActiveStoryStep(idx)}
+                            onClick={() => setActiveStoryStep(idx)}
+                            aria-label={node.title}
+                            style={{ left: `${node.xPct}%`, top: `${node.yPx}px` }}
+                            className="absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center cursor-pointer focus:outline-none group z-10"
+                          >
+                            {isCurrent && (
+                              <span className="absolute w-10 h-10 rounded-full bg-white/55 animate-ping" />
+                            )}
+                            <span
+                              className={`relative w-5 h-5 rounded-full border-[3px] border-white shadow-[0_4px_12px_rgba(15,23,42,0.28)] transition-all duration-300 ${
+                                isCurrent
+                                  ? "bg-[#2ec4b6] scale-125"
+                                  : isReached
+                                  ? "bg-[#15538a] scale-105"
+                                  : "bg-[#1f6fb2]/75 group-hover:bg-[#2ec4b6]"
+                              }`}
+                            />
+                          </button>
                         </div>
+                      );
+                    })}
 
-                        {/* Facebook */}
-                        <div
-                          title="Facebook"
-                          className="h-12 rounded-xl bg-white border border-slate-200 shadow-2xs hover:border-[#1877f2] hover:shadow-md hover:shadow-[#1877f2]/20 hover:-translate-y-0.5 transition-all flex items-center justify-center cursor-pointer group/logo"
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-[#1877f2]/10 flex items-center justify-center group-hover/logo:bg-[#1877f2] transition-colors">
-                            <svg className="w-4.5 h-4.5 fill-[#1877f2] group-hover/logo:fill-white transition-colors" viewBox="0 0 24 24">
-                              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                            </svg>
+                    {/* Fluffy White Cloud Callout Below Active Dot Inside the Wave (Black Text) */}
+                    <div
+                      style={{
+                        left: `${current.xPct}%`,
+                        top: `${current.yPx + 24}px`,
+                        transition:
+                          "left 750ms cubic-bezier(0.22, 1, 0.36, 1), top 750ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      }}
+                      className="absolute -translate-x-1/2 w-[265px] z-20 pointer-events-none"
+                    >
+                      <div className="relative bg-white rounded-[32px] px-4 py-3.5 shadow-[0_14px_30px_rgba(15,23,42,0.22)] text-center">
+                        {/* Decorative Fluffy Cloud Puffs Along Top & Sides */}
+                        <span className="absolute -top-3 left-8 w-10 h-10 rounded-full bg-white" />
+                        <span className="absolute -top-4 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-white" />
+                        <span className="absolute -top-3 right-8 w-9 h-9 rounded-full bg-white" />
+                        <span className="absolute top-4 -left-3 w-8 h-8 rounded-full bg-white" />
+                        <span className="absolute top-4 -right-3 w-8 h-8 rounded-full bg-white" />
+
+                        <div className="relative z-10 space-y-1.5">
+                          <h4 className="text-[13px] font-black text-black leading-snug">
+                            {current.detailTitle}
+                          </h4>
+                          <div className="text-[11px] font-bold text-black/80">
+                            {current.detailMetric}
                           </div>
-                        </div>
-
-                        {/* Instagram */}
-                        <div
-                          title="Instagram"
-                          className="h-12 rounded-xl bg-white border border-slate-200 shadow-2xs hover:border-[#e1306c] hover:shadow-md hover:shadow-[#e1306c]/20 hover:-translate-y-0.5 transition-all flex items-center justify-center cursor-pointer group/logo"
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-[#e1306c]/10 flex items-center justify-center group-hover/logo:bg-gradient-to-tr group-hover/logo:from-[#f58529] group-hover/logo:via-[#dd2a7b] group-hover/logo:to-[#8134af] transition-all">
-                            <svg className="w-4.5 h-4.5 fill-[#e1306c] group-hover/logo:fill-white transition-colors" viewBox="0 0 24 24">
-                              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                            </svg>
-                          </div>
-                        </div>
-
-                        {/* WhatsApp */}
-                        <div
-                          title="WhatsApp"
-                          className="h-12 rounded-xl bg-white border border-slate-200 shadow-2xs hover:border-[#25d366] hover:shadow-md hover:shadow-[#25d366]/20 hover:-translate-y-0.5 transition-all flex items-center justify-center cursor-pointer group/logo"
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-[#25d366]/10 flex items-center justify-center group-hover/logo:bg-[#25d366] transition-colors">
-                            <svg className="w-4.5 h-4.5 fill-[#25d366] group-hover/logo:fill-white transition-colors" viewBox="0 0 24 24">
-                              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.54 1.789.814 2.791.814 3.179 0 5.767-2.587 5.768-5.766 0-3.18-2.588-5.766-5.768-5.766zm9.969 5.766c0 5.503-4.471 9.975-9.969 9.975-1.706 0-3.32-.437-4.735-1.205L2 22l1.32-5.074C2.51 15.485 2 13.805 2 11.938 2 6.435 6.471 1.963 12.031 1.963c5.498 0 9.969 4.472 9.969 9.975z" />
-                            </svg>
-                          </div>
-                        </div>
-
-                        {/* YouTube */}
-                        <div
-                          title="YouTube"
-                          className="h-12 rounded-xl bg-white border border-slate-200 shadow-2xs hover:border-[#ff0000] hover:shadow-md hover:shadow-[#ff0000]/20 hover:-translate-y-0.5 transition-all flex items-center justify-center cursor-pointer group/logo"
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-[#ff0000]/10 flex items-center justify-center group-hover/logo:bg-[#ff0000] transition-colors">
-                            <svg className="w-4.5 h-4.5 fill-[#ff0000] group-hover/logo:fill-white transition-colors" viewBox="0 0 24 24">
-                              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                            </svg>
+                          <div className="space-y-0.5 pt-0.5 text-[10.5px] font-semibold text-black">
+                            {current.points.map((pt) => (
+                              <div key={pt} className="flex items-center justify-center gap-1">
+                                <Check className="w-3 h-3 text-emerald-600 shrink-0" />
+                                <span>{pt}</span>
+                              </div>
+                            ))}
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    {/* Milestones with Checkmarks */}
-                    <div className="space-y-1.5 pt-1">
-                      <div className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Share on LinkedIn, Twitter, FB & IG</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Embed Live Badge on Website</span>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>3x Higher Contract Wins</span>
-                      </div>
+                    {/* Sleek Flying Airplane Gliding Smoothly Along the Wave Crest */}
+                    <div
+                      style={{
+                        left: `${current.xPct + 4}%`,
+                        top: `${current.yPx - 24}px`,
+                        transition:
+                          "left 900ms cubic-bezier(0.22, 1, 0.36, 1), top 900ms cubic-bezier(0.22, 1, 0.36, 1)",
+                      }}
+                      className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none z-20 drop-shadow-[0_6px_12px_rgba(15,84,153,0.35)]"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="w-10 h-10 rotate-45"
+                        aria-label="Growth Flight"
+                      >
+                        <defs>
+                          <linearGradient id="planeBodyGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stopColor="#15538a" />
+                            <stop offset="100%" stopColor="#2ec4b6" />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          fill="url(#planeBodyGrad)"
+                          d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2A1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1l3.5 1v-1.5L13 19v-5.5l8 2.5Z"
+                        />
+                      </svg>
                     </div>
                   </div>
 
-                  {/* Bottom Highlight Pill */}
-                  <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
-                      <Share2 className="w-3 h-3 text-emerald-600" />
-                      <span>Most Trusted & Popular Company</span>
-                    </span>
+                  {/* MOBILE / TABLET: Clean Human-Readable Vertical Timeline */}
+                  <div className="lg:hidden relative pl-8 space-y-7 py-2 px-4">
+                    <div className="absolute left-7 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#15538a] via-[#1f6fb2] to-[#2ec4b6]" />
+                    {flightNodes.map((node, idx) => {
+                      const isCurrent = activeStoryStep === idx;
+                      return (
+                        <div
+                          key={`m-${node.id}`}
+                          onClick={() => setActiveStoryStep(idx)}
+                          className="relative cursor-pointer pl-3"
+                        >
+                          <span
+                            className={`absolute -left-[22px] top-1.5 w-4 h-4 rounded-full border-2 border-white shadow-sm ${
+                              isCurrent ? "bg-[#2ec4b6] scale-125 ring-4 ring-[#2ec4b6]/25" : "bg-[#1f6fb2]"
+                            }`}
+                          />
+                          <div className="text-sm font-black text-black">
+                            0{idx + 1}
+                          </div>
+                          <h3 className="text-base font-black text-black">{node.detailTitle}</h3>
+                          <p className="text-xs font-bold text-black/80 mt-0.5">
+                            {node.detailMetric}
+                          </p>
+                          <div className="mt-1 space-y-0.5 text-xs text-black">
+                            {node.points.map((pt) => (
+                              <div key={pt} className="flex items-center gap-1.5">
+                                <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                <span>{pt}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
-                </div>
-
-              </div>
-
-            </div>
+                </>
+              );
+            })()}
           </div>
 
         </div>
